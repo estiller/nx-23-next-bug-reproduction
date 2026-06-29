@@ -1,9 +1,15 @@
 //@ts-check
 
-/** @type {import('next').NextConfig} */
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { composePlugins, withNx } = require('@nx/next');
+
+/** @type {import('@nx/next/plugins/with-nx').WithNxOptions} */
 const nextConfig = {
-  // Next.js options go here
-  // See: https://nextjs.org/docs/app/api-reference/config/next-config-js
+  nx: {
+    svgr: false,
+  },
 };
 
-module.exports = nextConfig;
+const plugins = [withNx];
+
+module.exports = composePlugins(...plugins)(nextConfig);
